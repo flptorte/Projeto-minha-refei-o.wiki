@@ -1,8 +1,4 @@
-# 🏛️ Modelo de Domínio — Diagrama de Classes Dicionário
-
-> **Disciplina:** Projeto de Software — FCI Mackenzie  
-> **Cenário de Negócio:** Assinar Plano de Refeições  
-> **Aluno:** Felipe Torte Pereira | **RA:** 10417070  
+# 🏛️ Modelo de Domínio — Diagrama de Classes Dicionário  
 
 ---
 
