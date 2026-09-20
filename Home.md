@@ -9,7 +9,7 @@
 
 * **Nome:** Felipe Torte Pereira
 * **RA:** 10417070
-* **Curso:** Bacharelado em Ciência da Computação
+* **Curso:** Ciência da Computação
 * **Disciplina:** Projeto de Software
 
 ---
