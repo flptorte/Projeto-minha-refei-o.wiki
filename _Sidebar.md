@@ -24,7 +24,7 @@ Aplicação do método de extração conceitual (Booch / Rumbaugh) sobre o caso 
 
 ## 2. Diagramas de Classes (Modelagens Disponibilizadas)
 
-### Versão Draw.io / Renderização Mermaid
+### Versão Draw.io
 
 ```mermaid
 classDiagram
