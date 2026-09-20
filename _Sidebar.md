@@ -24,16 +24,7 @@ Aplicação do método de extração conceitual (Booch / Rumbaugh) sobre o caso 
 
 ## 2. Diagramas de Classes (Modelagens Disponibilizadas)
 
-### A. Versão SAP PowerDesigner (OOM / UML 2.0 Formal)
-
-*(Arraste o print exportado do PowerDesigner diretamente aqui)*
-![Diagrama de Classes - SAP PowerDesigner](link-ou-print-do-powerdesigner.png)
-
-* 📁 **Arquivo nativo do modelo:** [`MinhaRefeicao_Dominio.oom`](../blob/main/docs/MinhaRefeicao_Dominio.oom)
-
----
-
-### B. Versão Draw.io / Renderização Mermaid
+### Versão Draw.io / Renderização Mermaid
 
 ```mermaid
 classDiagram
