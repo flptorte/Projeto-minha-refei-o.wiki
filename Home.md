@@ -2,7 +2,7 @@
 
 # 🥗 Plataforma Minha Refeição — Serviço de Assinatura de Marmitas
 
-> **Projeto de Software — 2º Semestre / 2026**  
+> **Projeto de Software**  
 > **Faculdade de Computação e Informática (FCI) — Universidade Presbiteriana Mackenzie**  
 
 ---
