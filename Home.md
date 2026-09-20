@@ -1,3 +1,5 @@
+[ 🏠 Home / Protótipo ](Home) &nbsp; | &nbsp; [ 🏛️ Diagrama de Classes ](Diagrama-de-Classes-de-Dominio) &nbsp; | &nbsp; [ 📦 Repositório ](../)
+
 # 🥗 Plataforma Minha Refeição — Serviço de Assinatura de Marmitas
 
 > **Projeto de Software — 2º Semestre / 2026**  
