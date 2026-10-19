@@ -70,3 +70,7 @@ classDiagram
     Pedido "1" *-- "1..*" ItemPedido : composto por >
     ItemPedido "0..*" --> "1" ItemRefeicao : referencia >
     Pedido "1" --> "0..1" Pagamento : liquidado por >
+
+> **Caso o Mermaid não carregue segue a imagem PNG**
+
+<img width="1838" height="629" alt="diagramadeclasses drawio" src="https://github.com/user-attachments/assets/484aaffd-150d-4b29-9380-6ec8280da946" />
