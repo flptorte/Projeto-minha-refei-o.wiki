@@ -6,6 +6,7 @@
 
 > **Projeto de Software — FCI Mackenzie**  
 > **Aluno:** Felipe Torte Pereira | **RA:** 10417070  
+> **Aluno:** Marcelo Kenzo Okamoto | **RA:** 10439244
 > **Cenário:** Assinar Plano de Refeições  
 
 ---
