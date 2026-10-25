@@ -9,8 +9,8 @@
 
 ## 📌 Identificação do Aluno / Grupo
 
-* **Nome:** Felipe Torte Pereira
-* **RA:** 10417070
+* **Nome:** Felipe Torte Pereira / Marcelo Kenzo Okamoto 
+* **RA:** 10417070 / 10439224 
 * **Curso:** Ciência da Computação
 * **Disciplina:** Projeto de Software
 
