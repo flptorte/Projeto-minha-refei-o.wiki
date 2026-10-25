@@ -24,7 +24,6 @@
 > **O que está documentado aqui?**  
 > 1. A navegação visual completa do **Fluxo Principal (Caminho Feliz)** de ponta a ponta (Passos 1 a 32 do caso de uso).  
 > 2. O protótipo das telas esquematizadas.  
-> 3. A gravação em vídeo demonstrando o funcionamento e as responsabilidades.
 
 
 ## 📋 Cenário de Uso: Assinar Plano de Refeições
