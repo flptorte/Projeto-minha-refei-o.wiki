@@ -6,7 +6,6 @@
 
 > **Disciplina:** Projeto de Software — FCI Mackenzie  
 > **Integrantes:** Felipe Torte Pereira (RA: 10417070) | Marcelo Kenzo Okamoto (RA: 10439244)  
-> **Padrão Arquitetural:** BCE (Boundary-Control-Entity) — Bezerra (2015)  
 
 ---
 
