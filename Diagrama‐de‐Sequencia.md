@@ -13,8 +13,6 @@
 
 <div align="center">
 
-<!-- Arraste e solte o PNG exportado do Draw.io/PowerDesigner aqui para gerar o link -->
-![Diagrama de Sequência]
 <img width="1505" height="1355" alt="diagramadeclasses drawio" src="https://github.com/user-attachments/assets/dfd91310-7899-43fa-bd40-64abeb755c36" />
 
 <p><i>Figura 1: Diagrama de Sequência modelando a interação completa entre Ator, Fronteiras, Controlador e Entidades (Passos 1 a 32).</i></p>
