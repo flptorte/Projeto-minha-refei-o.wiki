@@ -31,20 +31,6 @@ Toda a documentação técnica, modelagem dinâmica e estática e o código-font
 
 ---
 
-## 🎥 Vídeo Explicativo e Demonstração do Sistema
-
-* **Link da Apresentação em Vídeo:** `https://youtu.be/SEU_LINK_DO_VIDEO_AQUI` *(Inserir link da gravação)*
-* **Duração:** ~10 a 12 minutos
-* **Conteúdo do Vídeo:**
-  1. Apresentação do caso de uso e divisão de papéis entre os integrantes.
-  2. Demonstração da evolução dos modelos conceituais para classes de projeto (BCE).
-  3. Relação direta entre mensagens do Diagrama de Sequência e métodos Java.
-  4. Demonstração interativa rodando o Caminho Feliz (32 passos).
-  5. Demonstração dos Fluxos Alternativos FA1 (SMS inválido e estouro de 3 tentativas), FA2 (quantidade excedendo o plano) e FA3 (cartão recusado, troca de cartão e desistência).
-  6. Inspeção dos arquivos CSV gerados na persistência.
-
----
-
 ## 📋 Cenário de Uso: Assinar Plano de Refeições
 
 * **Ator Principal:** Assinante (Cliente).
