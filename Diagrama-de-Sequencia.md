@@ -39,7 +39,7 @@ sequenceDiagram
     participant Ass as <<entity>><br/>:Assinatura
     participant Card as <<collection>><br/>:Cardapio
     participant Ped as <<entity>><br/>:Pedido
-    participant End as <<entity>><br/>:EnderecoEntrega
+    participant EndEnt as <<entity>><br/>:EnderecoEntrega
     participant RegAss as <<collection>><br/>:RegistroAssinaturas
     participant Op as <<boundary>><br/>:OperadoraCartao
     participant Pag as <<entity>><br/>:Pagamento
@@ -142,9 +142,9 @@ sequenceDiagram
     Tela-->>A: solicitarEndereco()
     A->>Tela: confirmarEndereco(cep, logradouro, numero, complemento, cidade)
     Tela->>Ctrl: valorTotal := registrarEndereco(cep, logradouro, numero, compl, cidade)
-    Ctrl-->>End: <<create>>(cep, logradouro, numero, compl, cidade)
-    Ctrl->>Cli: adicionarEndereco(End)
-    Ctrl->>Ass: definirEndereco(End)
+    Ctrl-->>EndEnt: <<create>>(cep, logradouro, numero, compl, cidade)
+    Ctrl->>Cli: adicionarEndereco(EndEnt)
+    Ctrl->>Ass: definirEndereco(EndEnt)
     Ctrl->>Ass: aguardarPagamento()
     Ctrl->>RegAss: salvar(Ass)
     Ctrl->>Ass: valorTotal := calcularValorTotal()

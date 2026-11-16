@@ -343,7 +343,8 @@ classDiagram
     Assinatura "1" -- "0..*" Pagamento : liquidada por >
 
     Pedido "1..*" -- "1..*" ItemCardapio : inclui >
-    (Pedido, ItemCardapio) .. ItemPedido
+    Pedido .. ItemPedido : documentado por
+    ItemCardapio .. ItemPedido : quantificado por
 
     Pagamento "1" -- "1" CartaoCredito : utiliza >
     Pagamento "1" *-- "1" AutorizacaoPagamento : possui >

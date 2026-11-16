@@ -146,7 +146,8 @@ classDiagram
     Assinatura "1" -- "0..1" EnderecoEntrega : entrega em >
 
     Pedido "1..*" -- "1..*" ItemCardapio : seleciona >
-    (Pedido, ItemCardapio) .. ItemPedido
+    Pedido .. ItemPedido : documentado por
+    ItemCardapio .. ItemPedido : quantificado por
 
     Assinatura "1" -- "0..*" Pagamento : liquidada por >
     Pagamento "1" -- "1" CartaoCredito : utiliza >
