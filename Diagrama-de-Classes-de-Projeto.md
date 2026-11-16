@@ -1,59 +1,351 @@
-**Navegação Rápida:** [ 🏠 Home / Protótipo ](Home) &nbsp; | &nbsp; [ 🏛️ Modelo de Domínio (N1) ](Diagrama-de-Classes-de-Dominio) &nbsp; | &nbsp; [ ⚡ Diagrama de Sequência (N2) ](Diagrama-de-Sequencia) &nbsp; | &nbsp; [ 📐 Diagrama de Classes de Projeto (N2) ](Diagrama-de-Classes-de-Projeto) &nbsp; | &nbsp; [ 📦 Repositório ](../)
----
-
-# 📐 Diagrama de Classes de Projeto (DCD) — N2
-
-> **Disciplina:** Projeto de Software — FCI Mackenzie  
-> **Integrantes:** Felipe Torte Pereira (RA: 10417070) | Marcelo Kenzo Okamoto (RA: 10439244)  
+**Navegação Rápida:** [ 🏠 Home ](Home) &nbsp; | &nbsp; [ 🏛️ Modelo de Domínio ](Diagrama-de-Classes-de-Dominio) &nbsp; | &nbsp; [ ⚡ Diagrama de Sequência ](Diagrama-de-Sequencia) &nbsp; | &nbsp; [ 📐 Diagrama de Classes de Projeto ](Diagrama-de-Classes-de-Projeto) &nbsp; | &nbsp; [ 💻 Implementação Java (Entrega 4) ](Entrega-4-Implementacao) &nbsp; | &nbsp; [ ✅ Checklist ](Checklist-Autoavaliacao) &nbsp; | &nbsp; [ 📦 Repositório ](../)
 
 ---
 
-## 📊 Visualização do Diagrama de Classes de Projeto
+# 📐 Diagrama de Classes de Projeto (v2 Corrigido) — Padrão BCE
 
-<div align="center">
-
-<!-- Arraste aqui a imagem exportada do Draw.io do Diagrama de Classes de Projeto -->
-<img width="3480" height="2191" alt="diagramadeclassesdeprojeto drawio" src="https://github.com/user-attachments/assets/0b63acd7-9d1d-45f5-8234-64c9bc911d56" />
-
-
-<p><i>Figura 1: Diagrama de Classes de Projeto com especificação formal de métodos, classes arquiteturais e dependências.</i></p>
-
-</div>
+> **Projeto de Software — FCI Mackenzie**  
+> **Integrantes:** Felipe Torte Pereira (RA: `10417070`) | Marcelo Kenzo Okamoto (RA: `10439244`)  
 
 ---
 
-## 🧭 Diferenciação: Modelo de Domínio (N1) vs. Classes de Projeto (N2)
+## 📌 Quadro Comparativo: Feedback Docente e Correções Aplicadas
 
-| Aspecto | Diagrama de Classes de Domínio (N1) | Diagrama de Classes de Projeto (N2) |
+| Critério Avaliado | Apontamento da Professora (v1) | Correção Implementada nesta Versão (v2) |
 | :--- | :--- | :--- |
-| **Foco** | Conceitual (Mundo real e regras de negócio). | Solução de Software orientada a objetos (Implementação). |
-| **Classes Presentes** | Apenas Entidades de Negócio (`Assinante`, `Pedido`...). | Entidades + Fronteiras (`<<boundary>>`), Controladores (`<<control>>`) e Coleções (`<<collection>>`). |
-| **Métodos e Operações** | Omitidos (modelo estático declarativo). | Obrigatórios, mapeados diretamente a partir das mensagens do Diagrama de Sequência. |
-| **Relacionamentos** | Associações conceituais, composições e agregações. | Mantém as estruturas e introduz relações de Dependência (`..>`) a partir do Controlador. |
+| **1. Identificação de Novas Classes** | *Problemas no Diagrama de Sequência propagados para as Classes de Projeto. Faltam coleções e boundaries.* | Adicionadas formalmente as classes de projeto: `TelaAssinatura` (`<<boundary>>`), `ControladorAssinatura` (`<<control>>`), `ServicoSMS`, `OperadoraCartao`, as 5 Coleções (`CadastroAssinantes`, `CatalogoPlanos`, `CatalogoPreferencias`, `Cardapio`, `RegistroAssinaturas`) e a classe utilitária de persistência `ArquivoCSV`. |
+| **2. Rastreabilidade de Métodos (DS ↔ DCP)** | *Inconsistência de métodos entre sequência e classes de projeto.* | Todos os métodos identificados nas mensagens do Diagrama de Sequência estão alocados na respectiva classe receptora, com nomes, parâmetros, visibilidade e tipos idênticos. |
+| **3. Relacionamentos e Navegabilidade** | *Rever mapeamento de relacionamentos e tipos derivados da sequência.* | 1) A Visão (`TelaAssinatura`) possui associação direcionada com o `ControladorAssinatura`. 2) O controlador possui associações direcionadas com as coleções e boundaries externas, e dependências `<<create>>` com as entidades geradas no fluxo. 3) Persistência desacoplada em CSV utilizada pelas coleções. |
 
 ---
 
-## 📋 Mapeamento das Novas Classes e Métodos (Rastreabilidade)
+## 📊 Diagrama de Classes de Projeto (Renderização Nativa)
 
-### 1. Fronteiras (`<<boundary>>`)
-* **`InterfaceAssinatura`**: Representa a camada de visão (View/UI) com a qual o ator interage diretamente. Responsável por exibir dados e capturar entradas do usuário.
-* **`ServicoSMS`**: Classe de fronteira com o serviço externo de mensageria para envio de tokens OTP.
-* **`OperadoraCartaoCredito`**: Fronteira externa com a adquirente bancária para verificação e autorização síncrona de pagamento.
+```mermaid
+classDiagram
+    direction TB
 
-### 2. Controlador de Caso de Uso (`<<control>>`)
-* **`cAssinatura`**: Orquestrador do processo de negócio do caso de uso "Assinar Plano de Refeições". Centraliza as requisições da interface, coordena a criação das entidades e despacha as regras de negócio sem reter estado persistente.
+    %% =========================================================================
+    %% 1. FRONTEIRAS (BOUNDARIES)
+    %% =========================================================================
+    class TelaAssinatura {
+        <<boundary>>
+        -controlador: ControladorAssinatura
+        -celularInformado: String
+        -planoSelecionado: PlanoAssinatura
+        +iniciar() void
+        +informarCelular(numero: String) void
+        +informarCodigo(codigo: String) ResultadoValidacao
+        +solicitarNovoCodigo() void
+        +selecionarPlano(idPlano: int) void
+        +informarPreferencias(idsPreferencias: List~int~) void
+        +selecionarItens(categoria: Categoria, selecao: Map~int, int~) boolean
+        +confirmarEndereco(cep: String, log: String, num: String, comp: String, cid: String) void
+        +informarDadosCartao(num: String, titular: String, val: String, cvv: String) boolean
+        +desistirAssinatura() void
+        +exibirSolicitacaoCodigo(celular: String) void
+        +exibirCodigoInvalido(tentativasRestantes: int) void
+        +exibirTentativasEsgotadas() void
+        +exibirPlanos(planos: List~PlanoAssinatura~) void
+        +solicitarPreferencias(preferencias: List~PreferenciaAlimentar~) void
+        +exibirItens(categoria: Categoria, itens: List~ItemCardapio~, limite: int) void
+        +exibirLimiteExcedido(categoria: Categoria, limite: int) void
+        +exibirResumo(pedido: Pedido) void
+        +solicitarEndereco() void
+        +exibirPagamento(valorTotal: BigDecimal) void
+        +exibirPagamentoRecusado(motivo: String) void
+        +exibirConfirmacao(assinatura: Assinatura) void
+        +exibirEncerramento() void
+    }
 
-### 3. Coleções (`<<collection>>`)
-* **`Collection_PlanoAssinatura`**: Objeto de coleção responsável por manter e consultar a lista de planos cadastrados (`getPlano()`, `listarPlanosAtivos()`).
+    class ServicoSMS {
+        <<boundary>>
+        -saida: PrintStream
+        -ultimoCodigoEnviado: String
+        +enviarCodigo(celular: String, codigo: String) boolean
+        +getUltimoCodigoEnviado() String
+    }
 
-### 4. Métodos Mapeados do Diagrama de Sequência
-* `ValidacaoSMS.validar(codigo)`: Mapeado da validação de token (Passo 4 e FA1).
-* `Assinatura.validarLimiteRefeicoes(qtd)`: Mapeado da checagem de cota de marmitas (Passo 11 e FA2).
-* `Assinatura.ativarAssinatura()` e `gerarProtocolo()`: Mapeados da finalização com aprovação da operadora (Passos 29-30).
-* `OperadoraCartaoCredito.solicitarAutorizacao(...)`: Mapeado do envio de dados do cartão (Passo 26).
+    class OperadoraCartao {
+        <<boundary>>
+        +solicitarAutorizacao(cartao: CartaoCredito, valor: BigDecimal) AutorizacaoPagamento
+    }
 
----
+    %% =========================================================================
+    %% 2. CONTROLADOR (CONTROLLER)
+    %% =========================================================================
+    class ControladorAssinatura {
+        <<control>>
+        -cadastroAssinantes: CadastroAssinantes
+        -catalogoPlanos: CatalogoPlanos
+        -catalogoPreferencias: CatalogoPreferencias
+        -cardapio: Cardapio
+        -registroAssinaturas: RegistroAssinaturas
+        -servicoSMS: ServicoSMS
+        -operadoraCartao: OperadoraCartao
+        -assinante: Assinante
+        -validacao: ValidacaoCelular
+        -assinatura: Assinatura
+        +solicitarCodigo(celular: String) void
+        +validarCodigo(codigo: String) ResultadoValidacao
+        +obterTentativasRestantes() int
+        +solicitarNovoCodigo() void
+        +listarPlanos() List~PlanoAssinatura~
+        +selecionarPlano(idPlano: int) List~PreferenciaAlimentar~
+        +registrarPreferencias(idsPreferencias: List~int~) void
+        +listarItens(categoria: Categoria) List~ItemCardapio~
+        +adicionarItens(categoria: Categoria, selecao: Map~int, int~) boolean
+        +obterResumoPedido() Pedido
+        +registrarEndereco(cep: String, log: String, num: String, comp: String, cid: String) BigDecimal
+        +efetuarPagamento(num: String, titular: String, val: String, cvv: String) AutorizacaoPagamento
+        +encerrarSemAtivacao() void
+        +obterAssinatura() Assinatura
+    }
 
-## 📁 Arquivos Editáveis e Fontes
+    %% =========================================================================
+    %% 3. COLEÇÕES E PERSISTÊNCIA (COLLECTIONS & PERSISTENCE)
+    %% =========================================================================
+    class ArquivoCSV {
+        -arquivo: Path
+        -cabecalho: String
+        +lerRegistros() List~String[]~
+        +substituirRegistros(indiceChave: int, chave: String, novos: List~String[]~) void
+    }
 
-* 📐 **Modelo Editável no Draw.io:** [`Diagrama_Classes_Projeto.drawio`](https://github.com/flptorte/Projeto-minha-refei-o/raw/main/Diagrama_Classes_Projeto.drawio)
+    class CadastroAssinantes {
+        <<collection>>
+        -arquivo: ArquivoCSV
+        -assinantes: Map~String, Assinante~
+        +buscarPorCelular(celular: String) Assinante
+        +salvar(assinante: Assinante) void
+    }
+
+    class CatalogoPlanos {
+        <<collection>>
+        -planos: List~PlanoAssinatura~
+        +listarPlanosDisponiveis() List~PlanoAssinatura~
+        +buscarPlano(idPlano: int) PlanoAssinatura
+    }
+
+    class CatalogoPreferencias {
+        <<collection>>
+        -preferencias: Map~int, PreferenciaAlimentar~
+        +listarPreferencias() List~PreferenciaAlimentar~
+        +buscarPreferencias(ids: List~int~) List~PreferenciaAlimentar~
+    }
+
+    class Cardapio {
+        <<collection>>
+        -semanaReferencia: String
+        -itens: Map~int, ItemCardapio~
+        +listarItens(cat: Categoria, prefs: List~PreferenciaAlimentar~) List~ItemCardapio~
+        +buscarItem(idItem: int) ItemCardapio
+    }
+
+    class RegistroAssinaturas {
+        <<collection>>
+        -arquivoAssinaturas: ArquivoCSV
+        -arquivoPedidos: ArquivoCSV
+        -arquivoItens: ArquivoCSV
+        -arquivoEnderecos: ArquivoCSV
+        -arquivoPagamentos: ArquivoCSV
+        +salvar(assinatura: Assinatura) void
+    }
+
+    %% =========================================================================
+    %% 4. ENTIDADES DE DOMÍNIO (ENTITIES)
+    %% =========================================================================
+    class Assinante {
+        <<entity>>
+        -celular: String
+        -celularValidado: boolean
+        -preferencias: List~PreferenciaAlimentar~
+        -enderecos: List~EnderecoEntrega~
+        +confirmarCelular() void
+        +registrarPreferencias(novas: List~PreferenciaAlimentar~) void
+        +adicionarEndereco(endereco: EnderecoEntrega) void
+        +isCelularValidado() boolean
+    }
+
+    class ValidacaoCelular {
+        <<entity>>
+        -dataHoraInicio: LocalDateTime
+        -codigos: List~CodigoConfirmacao~
+        -validado: boolean
+        +gerarCodigo() CodigoConfirmacao
+        +validar(codigoInformado: String) ResultadoValidacao
+        +getTentativasRestantes() int
+        +getCodigoAtual() CodigoConfirmacao
+        +isValidado() boolean
+    }
+
+    class CodigoConfirmacao {
+        <<entity>>
+        -codigo: String
+        -dataHoraEnvio: LocalDateTime
+        -dataHoraExpiracao: LocalDateTime
+        -tentativasRealizadas: int
+        -confirmado: boolean
+        +conferir(codigoInformado: String) boolean
+        +tentativasEsgotadas() boolean
+        +estaExpirado() boolean
+        +getTentativasRestantes() int
+        +getCodigo() String
+    }
+
+    class PreferenciaAlimentar {
+        <<entity>>
+        -id: int
+        -nome: String
+        -descricao: String
+        +getId() int
+        +getNome() String
+        +getDescricao() String
+    }
+
+    class PlanoAssinatura {
+        <<entity>>
+        -id: int
+        -nome: String
+        -quantidadeRefeicoes: int
+        -periodicidade: String
+        -valor: BigDecimal
+        +getLimiteRefeicoes() int
+        +getValor() BigDecimal
+    }
+
+    class ItemCardapio {
+        <<entity>>
+        -id: int
+        -nome: String
+        -descricao: String
+        -categoria: Categoria
+        -preferenciasAtendidas: List~PreferenciaAlimentar~
+        -disponivel: boolean
+        +atende(preferencias: List~PreferenciaAlimentar~) boolean
+        +getCategoria() Categoria
+    }
+
+    class Assinatura {
+        <<entity>>
+        -numero: String
+        -dataContratacao: LocalDate
+        -status: StatusAssinatura
+        -protocolo: String
+        -endereco: EnderecoEntrega
+        -pedidos: List~Pedido~
+        -pagamentos: List~Pagamento~
+        +verificarLimite(quantidade: int) boolean
+        +definirEndereco(endereco: EnderecoEntrega) void
+        +aguardarPagamento() void
+        +calcularValorTotal() BigDecimal
+        +registrarPagamento(pagamento: Pagamento) void
+        +ativar() String
+        +cancelar() void
+        +getPedido() Pedido
+    }
+
+    class Pedido {
+        <<entity>>
+        -numero: String
+        -dataPedido: LocalDate
+        -dataPrevisaoEntrega: LocalDate
+        -status: StatusPedido
+        -itens: List~ItemPedido~
+        +adicionarItem(item: ItemCardapio, quantidade: int) void
+        +aprovar() void
+        +cancelar() void
+        +getQuantidade(categoria: Categoria) int
+        +getItens() List~ItemPedido~
+    }
+
+    class ItemPedido {
+        <<association class>>
+        -item: ItemCardapio
+        -quantidade: int
+        +acrescentar(adicional: int) void
+        +getQuantidade() int
+    }
+
+    class EnderecoEntrega {
+        <<entity>>
+        -cep: String
+        -logradouro: String
+        -numero: String
+        -complemento: String
+        -cidade: String
+    }
+
+    class CartaoCredito {
+        <<entity>>
+        -numero: String
+        -nomeTitular: String
+        -validade: String
+        -cvv: String
+        +getNumeroMascarado() String
+        +getBandeira() String
+    }
+
+    class AutorizacaoPagamento {
+        <<entity>>
+        -aprovada: boolean
+        -codigoAutorizacao: String
+        -nsu: String
+        -motivoRecusa: String
+        -dataHora: LocalDateTime
+        +isAprovada() boolean
+    }
+
+    class Pagamento {
+        <<entity>>
+        -id: String
+        -valor: BigDecimal
+        -dataHora: LocalDateTime
+        -cartao: CartaoCredito
+        -autorizacao: AutorizacaoPagamento
+        -status: StatusPagamento
+        +isAprovado() boolean
+    }
+
+    %% =========================================================================
+    %% 5. RELACIONAMENTOS ARQUITETURAIS E DE DOMÍNIO
+    %% =========================================================================
+    TelaAssinatura --> ControladorAssinatura : aciona
+    ControladorAssinatura --> ServicoSMS : delega envio
+    ControladorAssinatura --> OperadoraCartao : solicita autorização
+    ControladorAssinatura --> CadastroAssinantes : pesquisa / persiste
+    ControladorAssinatura --> CatalogoPlanos : consulta
+    ControladorAssinatura --> CatalogoPreferencias : consulta
+    ControladorAssinatura --> Cardapio : pesquisa
+    ControladorAssinatura --> RegistroAssinaturas : persiste
+
+    CadastroAssinantes ..> ArquivoCSV : usa
+    RegistroAssinaturas ..> ArquivoCSV : usa
+
+    %% Dependências de criação direta (<<create>>) do Controlador
+    ControladorAssinatura ..> ValidacaoCelular : <<create>>
+    ControladorAssinatura ..> Assinatura : <<create>>
+    ControladorAssinatura ..> EnderecoEntrega : <<create>>
+    ControladorAssinatura ..> CartaoCredito : <<create>>
+    ControladorAssinatura ..> Pagamento : <<create>>
+
+    %% Estrutura de Domínio
+    Assinante "1" -- "1..*" ValidacaoCelular : comprova via >
+    ValidacaoCelular "1" *-- "1..*" CodigoConfirmacao : compõe >
+    Assinante "1" -- "1..*" PreferenciaAlimentar : possui >
+    Cardapio "1" o-- "1..*" ItemCardapio : agrega >
+    ItemCardapio "1..*" -- "1..*" PreferenciaAlimentar : compatível com >
+
+    Assinante "1" -- "0..*" Assinatura : contrata >
+    PlanoAssinatura "1" -- "0..*" Assinatura : parametriza <
+    Assinatura "1" *-- "1..*" Pedido : compõe >
+    Assinatura "1" -- "0..1" EnderecoEntrega : envia para >
+    Assinatura "1" -- "0..*" Pagamento : liquidada por >
+
+    Pedido "1..*" -- "1..*" ItemCardapio : inclui >
+    (Pedido, ItemCardapio) .. ItemPedido
+
+    Pagamento "1" -- "1" CartaoCredito : utiliza >
+    Pagamento "1" *-- "1" AutorizacaoPagamento : possui >
+    OperadoraCartao ..> AutorizacaoPagamento : <<create>>
+```
